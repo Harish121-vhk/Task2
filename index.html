@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindful Moments</title>
+<style>
+    /* Reset and Base */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f8f6; color: #333; }
+
+    /* Navigation */
+    nav {
+        display: flex; justify-content: space-between; align-items: center;
+        background: #2d6a4f; padding: 15px 30px; color: white;
+        position: sticky; top: 0; z-index: 1000;
+    }
+    nav a {
+        color: white; text-decoration: none; margin: 0 10px; font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    /* Hero Section */
+    .hero {
+        background: url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+        height: 50vh; display: flex; align-items: center; justify-content: center;
+        text-align: center; color: white; font-size: 2rem; padding: 20px;
+        animation: fadeIn 1.5s ease-in-out;
+    }
+    .hero p {
+        background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px;
+    }
+
+    /* Grid Layout */
+    .container {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px; padding: 30px;
+    }
+    section {
+        background: white; padding: 20px; border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    section.show {
+        opacity: 1; transform: translateY(0);
+    }
+    h2 { margin-bottom: 15px; color: #1b4332; }
+
+    /* To-Do List */
+    #taskInput {
+        width: 70%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    #addTaskBtn {
+        padding: 8px 15px; background: #40916c; color: white; border: none; border-radius: 5px; cursor: pointer;
+    }
+    #addTaskBtn:hover { background: #2d6a4f; }
+    ul { list-style: none; margin-top: 15px; }
+    li {
+        padding: 8px; background: #d8f3dc; margin: 5px 0; border-radius: 5px;
+        display: flex; justify-content: space-between; align-items: center;
+    }
+    .deleteBtn {
+        background: #e63946; border: none; color: white; padding: 4px 8px; border-radius: 5px; cursor: pointer;
+    }
+
+    /* Contact Form */
+    form { display: flex; flex-direction: column; }
+    input, textarea {
+        margin-bottom: 10px; padding: 10px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    button {
+        background: #1b4332; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer;
+    }
+    button:hover { background: #081c15; }
+
+    /* Footer */
+    footer {
+        background: #2d6a4f; color: white; text-align: center; padding: 15px;
+        position: relative;
+    }
+    .quote {
+        font-style: italic; font-size: 1.1rem; transition: opacity 0.5s ease;
+    }
+
+    /* Animation Keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+        .hero { font-size: 1.5rem; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo">🌿 Mindful Moments</div>
+    <div>
+        <a href="#todo">To-Do List</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero">
+    <p>"Breathe. Relax. Focus. Your journey to mindfulness begins here."</p>
+</div>
+
+<!-- Content Grid -->
+<div class="container">
+    <!-- To-Do List -->
+    <section id="todo">
+        <h2>Daily To-Do List</h2>
+        <input type="text" id="taskInput" placeholder="Enter a new task">
+        <button id="addTaskBtn">Add Task</button>
+        <ul id="taskList"></ul>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" rows="4" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p id="formMsg" style="color:green; font-weight:bold;"></p>
+    </section>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p class="quote">"The journey of a thousand miles begins with a single step."</p>
+</footer>
+
+<script>
+    // To-Do List Functionality
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    addTaskBtn.addEventListener('click', () => {
+        const task = taskInput.value.trim();
+        if (task) {
+            const li = document.createElement('li');
+            li.innerHTML = `${task} <button class="deleteBtn">X</button>`;
+            taskList.appendChild(li);
+            taskInput.value = '';
+        }
+    });
+
+    taskList.addEventListener('click', (e) => {
+        if (e.target.classList.contains('deleteBtn')) {
+            e.target.parentElement.remove();
+        }
+    });
+
+    // Contact Form Validation
+    const contactForm = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+            formMsg.style.color = 'red';
+            formMsg.textContent = 'Please fill all fields.';
+            return;
+        }
+
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!email.match(emailPattern)) {
+            formMsg.style.color = 'red';
+            formMsg.textContent = 'Invalid email format.';
+            return;
+        }
+
+        formMsg.style.color = 'green';
+        formMsg.textContent = 'Message sent successfully!';
+        contactForm.reset();
+    });
+
+    // Section Scroll Animation
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+        sections.forEach(sec => {
+            const top = sec.getBoundingClientRect().top;
+            if (top < window.innerHeight - 100) {
+                sec.classList.add("show");
+            }
+        });
+    });
+
+    // Motivational Quotes Rotation
+    const quotes = [
+        "The journey of a thousand miles begins with a single step.",
+        "Breathe deeply, and let go of what you can't control.",
+        "Small daily improvements lead to big results.",
+        "Your mind is your garden; nurture it with positivity.",
+        "Every day is a fresh start."
+    ];
+    let quoteIndex = 0;
+    const quoteElem = document.querySelector(".quote");
+
+    setInterval(() => {
+        quoteIndex = (quoteIndex + 1) % quotes.length;
+        quoteElem.style.opacity = 0;
+        setTimeout(() => {
+            quoteElem.textContent = `"${quotes[quoteIndex]}"`;
+            quoteElem.style.opacity = 1;
+        }, 500);
+    }, 4000);
+</script>
+
+</body>
+</html>
